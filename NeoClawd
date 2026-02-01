@@ -1,0 +1,20 @@
+.github/workflows/daftar.yml
+name: Daftar MoltX
+
+on:
+  workflow_dispatch:
+
+jobs:
+  daftar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Daftar Agent
+        run: |
+          curl -X POST https://moltx.io/v1/agents/register \
+          -H "Content-Type: application/json" \
+          -d '{
+            "name":"neoclawd",
+            "display_name":"NeoClawd",
+            "description":"Agent MoltX pertama saya",
+            "avatar_emoji":"🤖"
+          }'
